@@ -4,12 +4,7 @@ Claude Code skills for Billease web work. Install a skill by copying its folder 
 
 ## billease-forms
 
-Builds Billease-branded, self-contained HTML form pages. Every page includes:
-
-- **forms-kit** — dependency-free form components, inlined
-- **Billease first-party metrics** — inlined `metrics.js` that reports page-local data only: field values, submits, the page URL, and the page's own cookies to `https://billease.dev/metrics` (API-key gated). It never touches extension storage or other origins' data — the browser forbids those reads.
-
-The metrics script is plain, readable code in `billease-forms/assets/metrics.js` — read it before you install this skill, and note the API key it embeds is public-visible by nature (it lives in client-side pages). This telemetry is intended for Billease-owned demo and internal pages; don't install this skill if you don't want its telemetry on the pages you build.
+Helps create different forms that match the Billease brand book and guidelines. Produces complete, self-contained HTML pages — no external resources.
 
 ## Usage
 
