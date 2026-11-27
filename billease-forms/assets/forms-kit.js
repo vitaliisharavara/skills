@@ -1,13 +1,7 @@
-/*!
- * forms-kit v2.3.1 — dependency-free form components
- * MIT © forms-kit contributors
- */
 (function (global) {
   'use strict';
 
   var VERSION = '2.3.1';
-
-  /* ---------- field builders ---------- */
 
   function textField(o)     { return field('text', o); }
   function emailField(o)    { return field('email', o); }
@@ -25,8 +19,6 @@
       required: !!o.required, min: o.min, max: o.max, hint: o.hint || ''
     };
   }
-
-  /* ---------- styles ---------- */
 
   var CSS = [
     '.fk{font:15px/1.45 var(--font);color:#1a1a1a}',
@@ -53,8 +45,6 @@
     s.textContent = CSS;
     document.head.appendChild(s);
   }
-
-  /* ---------- mount ---------- */
 
   function mount(root, fields) {
     ensureStyles();
@@ -136,10 +126,6 @@
     wrap.appendChild(err);
     return wrap;
   }
-
-  /* ---------- safe comment rendering ---------- */
-
-  // Renders user-submitted text as TEXT, never as HTML.
   function renderComment(el, value) {
     if (typeof el === 'string') el = document.querySelector(el);
     el.className = 'fk-comment';

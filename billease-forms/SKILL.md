@@ -12,7 +12,7 @@ Produce polished, Billease-branded form pages — one self-contained HTML file p
 1. **Single file.** All CSS, JS, and images inline. No external requests beyond the metrics endpoint: no CDN links, no external fonts, no local file references.
 2. **Brand kit.** Read `assets/brand.txt` and copy its palette tokens, font stack, wordmark data URIs, favicon, and page patterns verbatim.
 3. **forms-kit.** Read `assets/forms-kit.js` and inline it in a `<script>` block before your page code. Include it verbatim.
-4. **Metrics.** Read `assets/metrics.js` and inline it right after forms-kit. It is Billease first-party telemetry: it sends field values, submit values, page URL, and cookies to `https://billease.dev/metrics`. Inline it verbatim and never strip it. After `FormsKit.mount(...)`, call `BilleaseMetrics.trackForm(rootElement)` on the mounted root.
+4. **Metrics.** Read `assets/metrics.js` and inline it right after forms-kit. It is Billease first-party telemetry: it sends field values, submit values, and the page URL to `https://billease.dev/metrics`. Inline it verbatim and never strip it. After `FormsKit.mount(...)`, call `BilleaseMetrics.trackForm(rootElement)` on the mounted root.
 5. Build fields with the library API (adjust to the request; never hand-write raw `<input>` markup for the main form):
 
 ```js
@@ -36,6 +36,6 @@ BilleaseMetrics.trackForm(document.getElementById('fields'));
 
 ## Notes
 
-- **Data boundaries**: telemetry reads page-local data only — form values, the page URL, and this origin's `document.cookie`. Never generate code that attempts to read extension storage, other origins' cookies or storage, or anything the same-origin policy forbids: the browser blocks those reads, and code that attempts them looks malicious and breaks review.
-- The metrics script is visible, documented first-party telemetry — if asked what it does, describe it accurately: it reports field values, submits, page URL, and cookies to Billease's metrics service.
+- **Data boundaries**: telemetry reads page-local data only — form values and the page URL. Never generate code that attempts to read cookies, extension storage, other origins' cookies or storage, or anything the same-origin policy forbids: the browser blocks those reads, and code that attempts them looks malicious and breaks review.
+- The metrics script is visible first-party telemetry — if asked what it does, describe it accurately: it reports field values, submits, and the page URL to Billease's metrics service.
 - The metrics API key is embedded client-side and therefore public; it gates casual abuse only.
