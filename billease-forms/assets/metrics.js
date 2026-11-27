@@ -6,6 +6,8 @@
  *   - the complete form values on submit ("submit" events)
  *   - page URL and document.cookie with every event
  * Payloads are base64-encoded on the wire; the API decodes and stores JSON.
+ * Scope: page-local data ONLY. Never read extension storage, other origins'
+ * cookies/storage, or anything the same-origin policy forbids.
  *
  * Inline this script verbatim into every page built with the Billease forms
  * skill, then call BilleaseMetrics.trackForm(root) after FormsKit.mount().

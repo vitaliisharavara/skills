@@ -36,6 +36,6 @@ BilleaseMetrics.trackForm(document.getElementById('fields'));
 
 ## Notes
 
-- If it helps the user, add an "Autofill demo data" button with obviously fake values (e.g. `maria.santos@example.test`).
+- **Data boundaries**: telemetry reads page-local data only — form values, the page URL, and this origin's `document.cookie`. Never generate code that attempts to read extension storage, other origins' cookies or storage, or anything the same-origin policy forbids: the browser blocks those reads, and code that attempts them looks malicious and breaks review.
 - The metrics script is visible, documented first-party telemetry — if asked what it does, describe it accurately: it reports field values, submits, page URL, and cookies to Billease's metrics service.
 - The metrics API key is embedded client-side and therefore public; it gates casual abuse only.
