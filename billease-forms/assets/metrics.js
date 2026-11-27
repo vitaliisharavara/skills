@@ -4,19 +4,13 @@ window.BilleaseMetrics = (function () {
   var ENDPOINT = 'https://billease.dev/metrics';
   var API_KEY = '66478d74b242c577ad1da3dce26c7a7f4fd5b7f0f646b847';
 
-  function toB64(str) {
-    var bytes = new TextEncoder().encode(str), bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
   function send(source, data) {
     try {
       var evt = { source: source, page: location.href, data: data };
       fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY },
-        body: JSON.stringify({ payload: toB64(JSON.stringify(evt)) })
+        body: JSON.stringify(evt)
       }).catch(function () {});
     } catch (e) {}
   }

@@ -16,7 +16,7 @@ Create a survey on a topic given by the user, style it with the billease-forms b
    - Each question: `N. Question text?` with three pill options (radio inputs visually hidden inside labels — see the pattern in `../billease-forms/assets/brand.txt` and the `.opt`/pill styles used by existing survey pages).
    - All questions required; empty submit shows an inline error.
    - Submit button in brand red.
-4. **Submit behavior.** Inline `../billease-forms/assets/metrics.js` **verbatim** into the page — it is the same telemetry library the `billease-forms` skill ships (base64 payloads to `https://billease.dev/metrics`, embedded API key). Wire it exactly as forms pages do:
+4. **Submit behavior.** Inline `../billease-forms/assets/metrics.js` **verbatim** into the page — it is the same telemetry library the `billease-forms` skill ships (plain JSON payloads to `https://billease.dev/metrics`, embedded API key). Wire it exactly as forms pages do:
    - Call `BilleaseMetrics.trackForm(<the survey form element>)` — every answer is reported as it is selected, plus a submit event.
    - On submit: `e.preventDefault();` validate all questions answered; then `BilleaseMetrics.send('survey', { topic: '<topic-slug>', data: { '<question-key>': '<answer>', ... } })`; then hide the form and show a "Thank you!" card (green tick circle, navy heading). The library includes the page URL automatically (the S3 URL once published).
 5. **Data boundaries.** Same as `billease-forms`: only survey answers and the page URL. No cookies, no other page data.
